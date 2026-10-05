@@ -1,0 +1,14 @@
+{
+  "aspect_ratio": 1.0,
+  "clock_period_ns": 10.0,
+  "clock_port": "clk",
+  "design": "calculator",
+  "exp_id": "calculator_baseline_c10_u40_a1_38e429",
+  "index": 1,
+  "pdk": "sky130A",
+  "std_cell_library": "sky130_fd_sc_hd",
+  "target_mhz": 100.0,
+  "top_module": "calculator_top",
+  "utilization": 40.0,
+  "variant": "baseline"
+}

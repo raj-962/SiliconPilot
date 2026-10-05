@@ -1,0 +1,22 @@
+{
+  "config_hash": "c210a3618474",
+  "created_utc": "2026-10-05T18:40:18Z",
+  "experiment_id": "calculator_baseline_c10_u40_a1_38e429",
+  "git": {
+    "branch": "main",
+    "commit": "346a74f5d37080687fb468941337c815b94ca050",
+    "dirty": false
+  },
+  "pdk": "sky130A",
+  "pdk_root": "/home/jarvis/eda_tools/open_pdks/sky130",
+  "std_cell_library": "sky130_fd_sc_hd",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "openlane": null,
+    "openlane_mode": "custom",
+    "openroad": null,
+    "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  }
+}

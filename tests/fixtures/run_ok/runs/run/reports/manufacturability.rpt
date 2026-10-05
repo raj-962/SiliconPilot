@@ -1,0 +1,19 @@
+Design Name: calculator_top
+Run Directory: /home/jarvis/eda_tools/OpenLane/SiliconPilot/openlane/runs/calculator_baseline_c10_u40_a1_38e429/runs/run
+----------------------------------------
+
+Magic DRC Summary:
+Source: /home/jarvis/eda_tools/OpenLane/SiliconPilot/openlane/runs/calculator_baseline_c10_u40_a1_38e429/runs/run/reports/signoff/drc.rpt
+Total Magic DRC violations is 0
+----------------------------------------
+
+LVS Summary:
+Source: /home/jarvis/eda_tools/OpenLane/SiliconPilot/openlane/runs/calculator_baseline_c10_u40_a1_38e429/runs/run/logs/signoff/39-calculator_top.lef.lvs.log
+Number of nets: 2654                       |Number of nets: 2654                       
+Design is LVS clean.
+----------------------------------------
+
+Antenna Summary:
+Source: /home/jarvis/eda_tools/OpenLane/SiliconPilot/openlane/runs/calculator_baseline_c10_u40_a1_38e429/runs/run/logs/signoff/41-arc.log
+Pin violations: 1
+Net violations: 1

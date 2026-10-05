@@ -1,0 +1,9 @@
+{
+  "CLOCK_PERIOD": 10,
+  "CLOCK_PORT": "clk",
+  "DESIGN_NAME": "calculator_top",
+  "FP_ASPECT_RATIO": 1,
+  "FP_CORE_UTIL": 40,
+  "FP_SIZING": "relative",
+  "VERILOG_FILES": "dir::src/*.v"
+}

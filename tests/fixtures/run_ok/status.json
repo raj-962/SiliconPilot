@@ -1,0 +1,18 @@
+{
+  "exp_dir": "/home/jarvis/eda_tools/OpenLane/SiliconPilot/openlane/runs/calculator_baseline_c10_u40_a1_38e429",
+  "exp_id": "calculator_baseline_c10_u40_a1_38e429",
+  "finished_utc": "2026-10-05T18:48:37Z",
+  "gds": "runs/run/results/final/gds/calculator_top.gds",
+  "reason": "GDSII produced",
+  "returncode": 0,
+  "runtime_s": 499.73,
+  "stages": [
+    "synthesis",
+    "floorplan",
+    "placement",
+    "cts",
+    "routing"
+  ],
+  "started_utc_epoch": 1791225618.1953104,
+  "status": "success"
+}

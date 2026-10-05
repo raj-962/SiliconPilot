@@ -1,0 +1,22 @@
+# experiment output (regenerable; keep out of git)
+openlane/runs/*
+!openlane/runs/.gitkeep
+build/
+*.vvp
+*.vcd
+*.gds
+*.png.new
+
+# large synthesis renders -- keep them out of the repo, link or release them instead
+*_synth.png
+*_synth.dot
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# background-run logs
+matrix.log
+nohup.out

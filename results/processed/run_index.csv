@@ -1,0 +1,4 @@
+exp_id,design,variant,clock_period_ns,target_mhz,utilization,aspect_ratio,status,stages_reached,runtime_s,gds,reason
+calculator_baseline_c10_u30_a1.2_430144,calculator,baseline,10.0,100.0,30.0,1.2,dry_run,,0.05,,dry run: OpenLane not invoked
+calculator_baseline_c10_u30_a1_ea71bf,calculator,baseline,10.0,100.0,30.0,1.0,dry_run,,0.16,,dry run: OpenLane not invoked
+calculator_baseline_c10_u40_a1_38e429,calculator,baseline,10.0,100.0,40.0,1.0,success,synthesis|floorplan|placement|cts|routing,499.73,runs/run/results/final/gds/calculator_top.gds,GDSII produced

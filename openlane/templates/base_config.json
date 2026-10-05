@@ -1,0 +1,4 @@
+{
+  "_comment": "Static OpenLane settings merged under every generated config.json. Per-experiment values (CLOCK_PERIOD, FP_CORE_UTIL, FP_ASPECT_RATIO, ...) are added by src/runner/openlane_runner.py.",
+  "FP_SIZING": "relative"
+}

@@ -1,0 +1,11 @@
+# Timing-first exploration: aggressive clocks, roomy floorplans.
+extends: default.yaml
+
+optimization:
+  objective: timing
+
+exploration:
+  clock_periods: [8, 6, 5]
+  utilization: [30, 40]
+  aspect_ratio: [1.0, 1.2]
+  stretch_clock_periods: []

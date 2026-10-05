@@ -1,0 +1,41 @@
+# SiliconPilot default configuration.
+# Baseline matrix: 3 clock periods x 3 utilizations x 2 aspect ratios = 18 experiments.
+
+project:
+  name: calculator            # folder under designs/
+  top_module: calculator_top
+  clock_port: clk
+
+technology:
+  pdk: sky130A
+  std_cell_library: sky130_fd_sc_hd
+
+optimization:
+  objective: balanced         # area | timing | balanced
+
+constraints:
+  max_area_mm2: 0.10          # die area budget in mm^2 -- recalibrate after the first run
+  min_frequency_mhz: 150      # 150 MHz needs a clock period <= 6.67 ns
+
+exploration:
+  clock_periods: [10, 8, 6]   # ns
+  utilization: [30, 40, 50]   # FP_CORE_UTIL, percent
+  aspect_ratio: [1.0, 1.2]    # FP_ASPECT_RATIO
+  stretch_clock_periods: [5]  # only added with --stretch
+  variants: [baseline]        # baseline = designs/<name>/rtl, others = designs/<name>/variants/<v>
+
+verification:
+  enabled: true
+  testbench: tb_calculator_top.v   # file inside designs/<name>/tb
+  timeout_s: 300
+  pass_marker: "TB_RESULT: PASS"
+  dump_vcd: false
+
+openlane:
+  mode: auto                  # auto | openlane2 | openlane1 | custom
+  timeout_s: 7200             # per experiment
+  run_tag: run
+  # custom mode: argv template, placeholders {exp_dir} {config} {tag} {design}
+  command: null
+  cwd: null                   # working directory for the command (default: experiment dir)
+  extra_config: {}            # merged into the generated OpenLane config.json

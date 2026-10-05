@@ -1,0 +1,11 @@
+# Area-first exploration: relaxed clocks, dense floorplans.
+extends: default.yaml
+
+optimization:
+  objective: area
+
+exploration:
+  clock_periods: [12, 10]
+  utilization: [50, 60, 70]
+  aspect_ratio: [1.0]
+  stretch_clock_periods: []

@@ -1,0 +1,34 @@
+extends: default.yaml
+
+openlane:
+  mode: custom
+  command:
+    - docker
+    - run
+    - --rm
+    - --user
+    - "1000:1000"
+    - --network
+    - host
+    - --security-opt
+    - seccomp=unconfined
+    - -v
+    - /home/jarvis/eda_tools/OpenLane:/openlane
+    - -v
+    - /home/jarvis:/home/jarvis
+    - -v
+    - /home/jarvis/eda_tools/open_pdks/sky130:/home/jarvis/eda_tools/open_pdks/sky130
+    - -e
+    - PDK_ROOT=/home/jarvis/eda_tools/open_pdks/sky130
+    - -e
+    - PDK=sky130A
+    - -w
+    - /openlane
+    - ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69-amd64
+    - ./flow.tcl
+    - -design
+    - "{exp_dir}"
+    - -tag
+    - "{tag}"
+    - -overwrite
+    - -ignore_mismatches

@@ -1,0 +1,5 @@
+# Balanced exploration: identical to default.yaml, kept as an explicit preset.
+extends: default.yaml
+
+optimization:
+  objective: balanced
