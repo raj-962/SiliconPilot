@@ -4,6 +4,6 @@ pytest>=7.0
 
 # Later phases (install when you reach them)
 # pandas>=2.0        # Phase 2: metrics -> results.csv
-# matplotlib>=3.7    # Phase 4: plots
+matplotlib>=3.7      # Phase 3: plots
 # plotly>=5.18       # Phase 4: dashboard charts
 # streamlit>=1.30    # Phase 4: dashboard

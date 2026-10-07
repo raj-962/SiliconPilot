@@ -31,14 +31,9 @@ from src.config.loader import REPO_ROOT, config_hash, rtl_dir, testbench_path
 from src.runner.metadata import build_metadata, utc_now
 from src.runner.verify import VerifyResult, run_verification
 
-# Statuses written to status.json
-SUCCESS = "success"
-CACHED = "cached"
-FAILED_VERIFICATION = "failed_verification"
-FAILED_OPENLANE = "failed_openlane"
-TIMEOUT = "timeout"
-DRY_RUN = "dry_run"
-ERROR = "error"
+from src.runner.status import (CACHED, DRY_RUN, ERROR, FAILED_OPENLANE, FAILED_VERIFICATION,  # noqa: E402,F401
+                               SUCCESS, TIMEOUT, TIMING_REASON, TIMING_VIOLATED, is_timing_only_failure,
+                               refine_status)
 
 # Best-effort mapping of OpenLane step/stage directory names to canonical flow stages.
 STAGE_ORDER = ["synthesis", "floorplan", "placement", "cts", "routing", "drc", "lvs", "gds"]
@@ -128,14 +123,29 @@ def _has_files(path: Path) -> bool:
 
 
 def first_error(log_path: Path) -> str:
-    """First '[ERROR]' (or 'ERROR') line of an OpenLane log, to explain a failure."""
+    """First '[ERROR]' (or 'ERROR') line of an OpenLane log, to explain a failure.
+
+    OpenLane often writes 'Step N (name) failed with error:' and puts the real message on the next
+    line, so that line is appended too."""
     try:
-        for line in log_path.read_text(errors="replace").splitlines():
-            if "[ERROR]" in line or line.startswith("ERROR"):
-                return line.strip()[:200]
+        lines = log_path.read_text(errors="replace").splitlines()
     except OSError:
-        pass
+        return ""
+    for i, line in enumerate(lines):
+        if "[ERROR]" in line or line.startswith("ERROR"):
+            text = line.strip()
+            if text.endswith("error:"):
+                nxt = next((l.strip() for l in lines[i + 1:i + 4] if l.strip()), "")
+                text = f"{text} {nxt}"
+            return text[:260]
     return ""
+
+
+def free_gb(path: Path) -> float:
+    probe = path
+    while not probe.exists() and probe != probe.parent:
+        probe = probe.parent
+    return shutil.disk_usage(probe).free / 1e9
 
 
 def detect_stages(run_dir: Path) -> list[str]:
@@ -170,7 +180,19 @@ def _safe_wipe(path: Path, runs_root: Path) -> None:
 
 
 def _write_json(path: Path, data: dict) -> None:
-    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    """Write atomically: a crash or power loss can never leave a half-written (empty) file."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    os.replace(tmp, path)
+
+
+def _read_json(path: Path) -> dict:
+    """Read a JSON object, returning {} if the file is missing, empty or corrupt."""
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def _copy_rtl(src_dir: Path, dest: Path) -> list[Path]:
@@ -212,10 +234,11 @@ def run_one(exp: Experiment, cfg: dict, repo_root: Path, *, dry_run: bool = Fals
     status_file = exp_dir / "status.json"
 
     if status_file.is_file() and not force:
-        prev = json.loads(status_file.read_text())
-        if prev.get("status") in (SUCCESS, CACHED):
+        refine_status(exp_dir)              # old 'failed_openlane' timing-only runs count as completed
+        prev = _read_json(status_file)      # corrupt/empty status.json -> treated as "not finished"
+        if prev.get("status") in (SUCCESS, CACHED, TIMING_VIOLATED):
             return RunResult(exp.exp_id, CACHED, str(exp_dir), prev.get("runtime_s", 0.0),
-                             "previous successful run reused (use --force to rerun)",
+                             "previous completed run reused (use --force to rerun)",
                              stages=prev.get("stages", []), gds=prev.get("gds"))
     if exp_dir.exists():
         _safe_wipe(exp_dir, runs_root)
@@ -288,6 +311,14 @@ def run_one(exp: Experiment, cfg: dict, repo_root: Path, *, dry_run: bool = Fals
             return finish(SUCCESS, "GDSII produced", rc, stages, gds)
         if rc == 0:
             return finish(FAILED_OPENLANE, "OpenLane exited 0 but no final GDSII was found", rc, stages)
+        log_path = exp_dir / "logs" / "openlane.log"
+        log_text = log_path.read_text(errors="replace") if log_path.is_file() else ""
+        if is_timing_only_failure(log_text, gds is not None):
+            return finish(TIMING_VIOLATED, TIMING_REASON, rc, stages, gds)
+        if "no space left on device" in log_text or "ENOSPC" in log_text:
+            return finish(FAILED_OPENLANE, "disk full (no space left on device): free some space "
+                          "(`make slim`) and rerun; nothing in this run's metrics can be trusted",
+                          rc, stages)
         last = stages[-1] if stages else "start"
         err = first_error(exp_dir / "logs" / "openlane.log")
         detail = f"; first error: {err}" if err else ""
@@ -303,7 +334,12 @@ def run_experiments(cfg: dict, experiments: list[Experiment], repo_root: Path = 
                     log: Callable[[str], None] = print, **kwargs) -> list[RunResult]:
     cache: dict = {}
     results: list[RunResult] = []
+    min_free = float(cfg["openlane"].get("min_free_gb", 0) or 0)
     for i, exp in enumerate(experiments, 1):
+        if not kwargs.get("dry_run") and min_free and free_gb(repo_root / "openlane" / "runs") < min_free:
+            log(f"STOPPING: only {free_gb(repo_root / 'openlane' / 'runs'):.2f} GB free on this disk "
+                f"(need {min_free:g} GB). Free space (try `make slim`) and rerun; finished runs are kept.")
+            break
         log(f"[{i}/{len(experiments)}] {exp.exp_id}  (clock {exp.clock_period_ns:g} ns, "
             f"util {exp.utilization:g}%, aspect {exp.aspect_ratio:g})")
         res = run_one(exp, cfg, repo_root, verify_cache=cache, log=log, **kwargs)
@@ -330,7 +366,9 @@ def rebuild_index(repo_root: Path = REPO_ROOT) -> Path:
         sf, ef = d / "status.json", d / "experiment.json"
         if not (sf.is_file() and ef.is_file()):
             continue
-        s, e = json.loads(sf.read_text()), json.loads(ef.read_text())
+        s, e = _read_json(sf), _read_json(ef)
+        if not s or not e:
+            continue                          # unreadable folder: skip it instead of crashing the batch
         rows.append({
             "exp_id": e["exp_id"], "design": e["design"], "variant": e["variant"],
             "clock_period_ns": e["clock_period_ns"], "target_mhz": e["target_mhz"],

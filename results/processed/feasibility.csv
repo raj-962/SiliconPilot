@@ -1,0 +1,23 @@
+exp_id,clock_ns,util_pct,aspect,feasible,pareto,why_not
+calculator_baseline_c10_u30_a1_ea71bf,10.0,30.0,1.0,True,False,
+calculator_baseline_c10_u30_a1.2_430144,10.0,30.0,1.2,True,False,
+calculator_baseline_c10_u40_a1_13bf8d,10.0,40.0,1.0,True,True,
+calculator_baseline_c10_u40_a1.2_c17c6e,10.0,40.0,1.2,True,True,
+calculator_baseline_c10_u50_a1_b20999,10.0,50.0,1.0,True,True,
+calculator_baseline_c10_u50_a1.2_2b9b41,10.0,50.0,1.2,True,True,
+calculator_baseline_c8_u30_a1_00ea10,8.0,30.0,1.0,False,False,setup violated at typical corner (-0.39 ns)
+calculator_baseline_c9_u50_a1_aed817,9.0,50.0,1.0,True,False,
+calculator_baseline_c8_u30_a1.2_1d80bc,8.0,30.0,1.2,False,False,setup violated at typical corner (-0.32 ns)
+calculator_baseline_c9_u50_a1.2_a081d2,9.0,50.0,1.2,True,False,
+calculator_baseline_c8.5_u50_a1_744faa,8.5,50.0,1.0,False,False,setup violated at typical corner (-0.06 ns)
+calculator_baseline_c8_u40_a1_269fef,8.0,40.0,1.0,False,False,setup violated at typical corner (-0.35 ns)
+calculator_baseline_c8.5_u50_a1.2_df7f7b,8.5,50.0,1.2,True,True,
+calculator_baseline_c8_u40_a1.2_83b58a,8.0,40.0,1.2,False,False,setup violated at typical corner (-0.32 ns)
+calculator_baseline_c8_u50_a1_de2194,8.0,50.0,1.0,False,False,setup violated at typical corner (-0.44 ns)
+calculator_baseline_c8_u50_a1.2_08c971,8.0,50.0,1.2,False,False,setup violated at typical corner (-0.29 ns)
+calculator_baseline_c6_u30_a1_21eb68,6.0,30.0,1.0,False,False,setup violated at typical corner (-2.28 ns)
+calculator_baseline_c6_u30_a1.2_cecab6,6.0,30.0,1.2,False,False,setup violated at typical corner (-2.38 ns)
+calculator_baseline_c6_u40_a1_733363,6.0,40.0,1.0,False,False,setup violated at typical corner (-2.25 ns)
+calculator_baseline_c6_u40_a1.2_3afea3,6.0,40.0,1.2,False,False,setup violated at typical corner (-2.18 ns)
+calculator_baseline_c6_u50_a1_07d875,6.0,50.0,1.0,False,False,setup violated at typical corner (-2.26 ns)
+calculator_baseline_c6_u50_a1.2_0bf247,6.0,50.0,1.2,False,False,setup violated at typical corner (-2.44 ns)

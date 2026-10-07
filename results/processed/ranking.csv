@@ -1,0 +1,10 @@
+rank,score,exp_id,clock_ns,util_pct,aspect,die_mm2,power_mw,fmax_mhz,slack_ns,antenna
+1,0.0455,calculator_baseline_c10_u50_a1_b20999,10.0,50.0,1.0,0.055679,9.25,117.79,1.51,0.0
+2,0.2003,calculator_baseline_c10_u40_a1.2_c17c6e,10.0,40.0,1.2,0.068382,9.42,117.92,1.52,8.0
+3,0.2989,calculator_baseline_c10_u40_a1_13bf8d,10.0,40.0,1.0,0.068589,9.21,117.23,1.47,2.0
+4,0.3,calculator_baseline_c10_u50_a1.2_2b9b41,10.0,50.0,1.2,0.055495,9.16,116.41,1.41,2.0
+5,0.3258,calculator_baseline_c8.5_u50_a1.2_df7f7b,8.5,50.0,1.2,0.055495,10.7,117.79,0.01,5.0
+6,0.3871,calculator_baseline_c9_u50_a1_aed817,9.0,50.0,1.0,0.055679,10.3,117.1,0.46,4.0
+7,0.4831,calculator_baseline_c9_u50_a1.2_a081d2,9.0,50.0,1.2,0.055495,10.1,116.41,0.41,0.0
+8,0.6142,calculator_baseline_c10_u30_a1.2_430144,10.0,30.0,1.2,0.089696,9.57,117.23,1.47,6.0
+9,0.7565,calculator_baseline_c10_u30_a1_ea71bf,10.0,30.0,1.0,0.089932,9.45,116.41,1.41,10.0

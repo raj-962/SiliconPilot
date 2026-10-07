@@ -10,8 +10,8 @@ def test_baseline_matrix_is_18():
 
 def test_stretch_adds_clock_period():
     exps = generate_experiments(load_config("config/default.yaml"), include_stretch=True)
-    assert len(exps) == 4 * 3 * 2
-    assert {e.clock_period_ns for e in exps} == {10, 8, 6, 5}
+    assert len(exps) == 5 * 3 * 2
+    assert {e.clock_period_ns for e in exps} == {10, 8, 6, 9, 8.5}
 
 
 def test_ids_unique_and_stable():
@@ -40,3 +40,22 @@ def test_variants_multiply_the_matrix():
     cfg = load_config("config/default.yaml")
     exps = generate_experiments(cfg, variants=["baseline", "cla"])
     assert len(exps) == 36
+
+
+def test_same_parameters_give_the_same_id_however_they_are_written():
+    """Regression: `--clock 10` (float) and the YAML's 10 (int) used to hash to different IDs."""
+    assert make_exp_id("calc", "baseline", 10, 40, 1.0, "sky130A", "hd") == \
+           make_exp_id("calc", "baseline", 10.0, 40.0, 1, "sky130A", "hd")
+    cfg = load_config("config/default.yaml")
+    from_matrix = next(e for e in generate_experiments(cfg) if (e.clock_period_ns, e.utilization, e.aspect_ratio) == (10, 40, 1.0))
+    pinned = generate_experiments(cfg, clock=10, utilization=40, aspect_ratio=1.0)[0]
+    assert pinned.exp_id == from_matrix.exp_id
+
+
+def test_existing_matrix_ids_are_unchanged():
+    """The IDs of runs already on disk must not change, or finished experiments would be rerun."""
+    cfg = load_config("config/default.yaml")
+    ids = {e.index: e.exp_id for e in generate_experiments(cfg)}
+    assert ids[1] == "calculator_baseline_c10_u30_a1_ea71bf"
+    assert ids[3] == "calculator_baseline_c10_u40_a1_13bf8d"
+    assert ids[18] == "calculator_baseline_c6_u50_a1.2_0bf247"

@@ -33,6 +33,11 @@ class Experiment:
         return d
 
 
+def _whole(value: float) -> int | float:
+    value = float(value)
+    return int(value) if value.is_integer() else value
+
+
 def _fmt(value: float) -> str:
     return f"{value:g}"
 
@@ -40,7 +45,11 @@ def _fmt(value: float) -> str:
 def make_exp_id(design: str, variant: str, clock: float, util: float, aspect: float,
                 pdk: str, lib: str, extra: dict | None = None) -> str:
     """Readable, deterministic ID: identical parameters always give the identical ID."""
-    key = json.dumps([design, variant, clock, util, aspect, pdk, lib, extra or {}], sort_keys=True)
+    # Canonical numbers: 10, 10.0 and "10" must all give the same ID. Clock and utilization are
+    # written as whole numbers when they are whole; aspect ratio is always a float. (This keeps the
+    # IDs of experiments created from the YAML lists unchanged.)
+    key = json.dumps([design, variant, _whole(clock), _whole(util), float(aspect), pdk, lib, extra or {}],
+                     sort_keys=True)
     digest = hashlib.sha1(key.encode()).hexdigest()[:6]
     return f"{design}_{variant}_c{_fmt(clock)}_u{_fmt(util)}_a{_fmt(aspect)}_{digest}"
 

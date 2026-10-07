@@ -1,0 +1,98 @@
+{
+  "area": {
+    "core_area_um2": 60571.84,
+    "die_area_mm2": 0.068945,
+    "die_height_um": 291.925,
+    "die_width_um": 236.175,
+    "placed_cell_area_um2": 23280.0,
+    "sequential_cells": 123,
+    "synth_area_um2": 24329.58,
+    "synth_cells": 2464,
+    "total_cells_with_physical": 14197,
+    "utilization_placed_pct": 41.41,
+    "utilization_target_pct": 40.0
+  },
+  "experiment": {
+    "aspect_ratio": 1.2,
+    "clock_period_ns": 6.0,
+    "design": "calculator",
+    "exp_id": "calculator_baseline_c6_u40_a1.2_3afea3",
+    "index": 16,
+    "pdk": "sky130A",
+    "std_cell_library": "sky130_fd_sc_hd",
+    "target_mhz": 166.67,
+    "utilization_target_pct": 40.0,
+    "variant": "baseline"
+  },
+  "parse_warnings": [],
+  "physical": {
+    "antenna_clean": false,
+    "antenna_net_violations": 4,
+    "antenna_pin_violations": 4,
+    "antenna_violations": 8,
+    "drc_clean": true,
+    "klayout_drc_violations": null,
+    "lvs_clean": true,
+    "lvs_errors": 0,
+    "magic_drc_violations": 0,
+    "physically_clean": true,
+    "routing_drc_violations": 0,
+    "vias": 19774,
+    "wire_length_um": 84627
+  },
+  "power": {
+    "power_dynamic_mw": 15.69,
+    "power_internal_mw": 7.0,
+    "power_is_estimate": true,
+    "power_leakage_nw": 40.4,
+    "power_stage": "signoff",
+    "power_switching_mw": 8.69,
+    "power_total_mw": 15.7
+  },
+  "run": {
+    "config_hash": "2d6fe3bcfc1d",
+    "created_utc": "2026-10-06T19:33:16Z",
+    "flow_status": "flow failed",
+    "gds": "runs/run/results/final/gds/calculator_top.gds",
+    "git_commit": "b5ca6e30ec335561144f34aa1aaaf0ce64239887",
+    "git_dirty": true,
+    "reason": "layout completed (GDSII produced) but timing is violated at the typical corner; OpenLane 1 exits with an error in that case",
+    "runtime_s": 1117.73,
+    "stages": [
+      "synthesis",
+      "floorplan",
+      "placement",
+      "cts",
+      "routing"
+    ],
+    "status": "timing_violated",
+    "tools": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "openlane": null,
+      "openlane_mode": "custom",
+      "openroad": null,
+      "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+    }
+  },
+  "schema_version": 1,
+  "timing": {
+    "clock_period_ns": 6.0,
+    "critical_path_ns": 8.35,
+    "fmax_mhz": 122.25,
+    "fmax_worst_corner_mhz": 60.61,
+    "hold_met": true,
+    "hold_slack_ns": 0.32,
+    "setup_slack_ns": -2.18,
+    "timing_met": false,
+    "timing_met_all_corners": false,
+    "timing_stage": "signoff",
+    "tns_ns": -3.08,
+    "wns_ns": -2.18,
+    "worst_corner_hold_slack_ns": 0.11,
+    "worst_corner_setup_slack_ns": -10.5,
+    "worst_corner_tns_ns": -310.45,
+    "worst_corner_wns_ns": -10.5
+  }
+}

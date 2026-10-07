@@ -165,3 +165,31 @@ def test_batch_shares_one_verification_and_builds_index(repo, monkeypatch):
     assert sum("verifying RTL variant" in m for m in msgs) == 1
     idx = (repo / "results" / "processed" / "run_index.csv").read_text().splitlines()
     assert len(idx) == 4 and idx[0].startswith("exp_id,")
+
+
+@needs_sim
+def test_corrupt_status_json_does_not_crash_and_is_rerun(repo, monkeypatch):
+    """An empty status.json (e.g. power loss mid-write) must not break the batch; the run is redone."""
+    monkeypatch.setenv("FAKE_OPENLANE_MODE", "ok")
+    cfg = make_cfg()
+    exp = one(cfg)
+    assert r.run_one(exp, cfg, repo, log=lambda m: None).status == r.SUCCESS
+    status = repo / "openlane" / "runs" / exp.exp_id / "status.json"
+    status.write_text("")                                         # simulate the truncated file
+    # also plant an unreadable sibling folder; the index builder must skip it
+    bad = repo / "openlane" / "runs" / "broken_run"
+    bad.mkdir()
+    (bad / "status.json").write_text("")
+    (bad / "experiment.json").write_text("{not json")
+    assert r.run_one(exp, cfg, repo, log=lambda m: None).status == r.SUCCESS      # rerun, not CACHED, no crash
+    r.rebuild_index(repo)
+    rows = (repo / "results" / "processed" / "run_index.csv").read_text().splitlines()
+    assert len(rows) == 2                                                          # header + the one good run
+
+
+def test_write_json_is_atomic(tmp_path):
+    target = tmp_path / "status.json"
+    r._write_json(target, {"a": 1})
+    assert json.loads(target.read_text()) == {"a": 1}
+    assert not list(tmp_path.glob("*.tmp"))                                       # no temp file left behind
+    assert r._read_json(tmp_path / "missing.json") == {}

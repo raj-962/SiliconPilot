@@ -44,7 +44,10 @@ def main(argv=None) -> int:
               f"{fmt(r['timing_met']):>5} {fmt(r['timing_met_all_corners']):>10} "
               f"{fmt(r['power_total_mw'], '.2f'):>6} {fmt(r['physically_clean']):>5}")
     ok = sum(r["status"] == "success" for r in rows)
-    print(f"\n{len(rows)} experiment(s), {ok} successful  ->  {args.out}")
+    tv = sum(r["status"] == "timing_violated" for r in rows)
+    bad = len(rows) - ok - tv
+    print(f"\n{len(rows)} experiment(s): {ok} success, {tv} completed but timing violated, "
+          f"{bad} failed/incomplete  ->  {args.out}")
     return 0
 
 

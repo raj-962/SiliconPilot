@@ -1,0 +1,44 @@
+nohup: ignoring input
+config: /home/jarvis/eda_tools/OpenLane/SiliconPilot/config/docker.yaml   objective: balanced   config hash: 86c1477253ca
+OpenLane: custom -- custom command from config
+
+  #  variant    clock ns     MHz util % aspect  experiment id
+  1  baseline         10     100     50      1  calculator_baseline_c10_u50_a1_b20999
+  2  baseline         10     100     50    1.2  calculator_baseline_c10_u50_a1.2_2b9b41
+  3  baseline          8     125     50      1  calculator_baseline_c8_u50_a1_de2194
+  4  baseline          8     125     50    1.2  calculator_baseline_c8_u50_a1.2_08c971
+  5  baseline          6  166.67     50      1  calculator_baseline_c6_u50_a1_07d875
+  6  baseline          6  166.67     50    1.2  calculator_baseline_c6_u50_a1.2_0bf247
+  7  baseline          9  111.11     50      1  calculator_baseline_c9_u50_a1_aed817
+  8  baseline          9  111.11     50    1.2  calculator_baseline_c9_u50_a1.2_a081d2
+  9  baseline        8.5  117.65     50      1  calculator_baseline_c8.5_u50_a1_744faa
+ 10  baseline        8.5  117.65     50    1.2  calculator_baseline_c8.5_u50_a1.2_df7f7b
+
+10 experiment(s)
+
+[1/10] calculator_baseline_c10_u50_a1_b20999  (clock 10 ns, util 50%, aspect 1)
+      -> cached  previous completed run reused (use --force to rerun)  [929.4s]
+[2/10] calculator_baseline_c10_u50_a1.2_2b9b41  (clock 10 ns, util 50%, aspect 1.2)
+      -> cached  previous completed run reused (use --force to rerun)  [828.9s]
+[3/10] calculator_baseline_c8_u50_a1_de2194  (clock 8 ns, util 50%, aspect 1)
+      -> cached  previous completed run reused (use --force to rerun)  [910.6s]
+[4/10] calculator_baseline_c8_u50_a1.2_08c971  (clock 8 ns, util 50%, aspect 1.2)
+      -> cached  previous completed run reused (use --force to rerun)  [910.1s]
+[5/10] calculator_baseline_c6_u50_a1_07d875  (clock 6 ns, util 50%, aspect 1)
+      -> cached  previous completed run reused (use --force to rerun)  [881.6s]
+[6/10] calculator_baseline_c6_u50_a1.2_0bf247  (clock 6 ns, util 50%, aspect 1.2)
+      -> cached  previous completed run reused (use --force to rerun)  [947.7s]
+[7/10] calculator_baseline_c9_u50_a1_aed817  (clock 9 ns, util 50%, aspect 1)
+  verifying RTL variant 'baseline' ...
+      -> success  GDSII produced  [469.9s]
+[8/10] calculator_baseline_c9_u50_a1.2_a081d2  (clock 9 ns, util 50%, aspect 1.2)
+      -> success  GDSII produced  [465.0s]
+[9/10] calculator_baseline_c8.5_u50_a1_744faa  (clock 8.5 ns, util 50%, aspect 1)
+      -> timing_violated  layout completed (GDSII produced) but timing is violated at the typical corner; OpenLane 1 exits with an error in that case  [446.5s]
+STOPPING: only 1.99 GB free on this disk (need 2 GB). Free space (try `make slim`) and rerun; finished runs are kept.
+metrics: 21 experiment(s) in results/processed/results.csv
+
+summary: 6 cached, 2 success, 1 timing_violated
+index:   results/processed/run_index.csv
+
+batch stopped early: 9 of 10 experiments were attempted

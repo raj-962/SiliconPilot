@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from src.config.loader import REPO_ROOT
+from src.runner.status import COMPLETED, refine_status
 
 from .area import extract_area
 from .common import find_run_dir, load_openlane_metrics
@@ -24,7 +25,7 @@ RESULT_COLUMNS = [
     "exp_id", "design", "variant", "clock_period_ns", "target_mhz", "utilization_target_pct",
     "aspect_ratio",
     # outcome
-    "status", "reason", "flow_status", "runtime_s",
+    "status", "completed", "reason", "flow_status", "runtime_s",
     # area
     "die_area_mm2", "core_area_um2", "synth_area_um2", "placed_cell_area_um2",
     "utilization_placed_pct", "synth_cells", "sequential_cells",
@@ -54,6 +55,7 @@ def _load_json(path: Path) -> dict:
 def extract_experiment(exp_dir: Path) -> dict:
     """Build the full metrics record for one experiment directory."""
     exp_dir = Path(exp_dir)
+    refine_status(exp_dir)        # e.g. old 'failed_openlane' timing-only runs -> 'timing_violated'
     exp = _load_json(exp_dir / "experiment.json")
     status = _load_json(exp_dir / "status.json")
     meta = _load_json(exp_dir / "metadata.json")
@@ -108,7 +110,7 @@ def flatten(record: dict) -> dict:
     flat = {
         **{k: e.get(k) for k in ("exp_id", "design", "variant", "clock_period_ns", "target_mhz",
                                  "utilization_target_pct", "aspect_ratio")},
-        "status": r["status"], "reason": r["reason"], "flow_status": r.get("flow_status"),
+        "status": r["status"], "completed": r["status"] in COMPLETED, "reason": r["reason"], "flow_status": r.get("flow_status"),
         "runtime_s": r["runtime_s"],
         "git_commit": r["git_commit"], "created_utc": r["created_utc"],
         "n_parse_warnings": len(record["parse_warnings"]),

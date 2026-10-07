@@ -1,7 +1,7 @@
 PY ?= python3
 CONFIG ?= config/default.yaml
 
-.PHONY: help install test verify lint extract list dry-run run-one run-all run-stretch clean
+.PHONY: help install test verify lint extract analyze slim list dry-run run-one run-all run-stretch clean
 
 help:
 	@echo "make install      install Python requirements"
@@ -9,6 +9,8 @@ help:
 	@echo "make verify       simulate the RTL testbench (the verification gate)"
 	@echo "make lint         Verilator lint (needs verilator on the host; OpenLane runs the same check)"
 	@echo "make extract      parse finished runs into metrics.json files and results/processed/results.csv"
+	@echo "make analyze     Phase 3: feasibility, Pareto front, ranking and plots from results.csv"
+	@echo "make slim         preview disk space freed by trimming finished runs; add YES=1 to delete"
 	@echo "make list         show the experiment matrix for CONFIG=$(CONFIG)"
 	@echo "make dry-run      build experiment folders + run the gate, skip OpenLane (first 2 runs)"
 	@echo "make run-one      ONE full RTL-to-GDSII run (CLOCK=10 UTIL=40 ASPECT=1.0)"
@@ -35,6 +37,12 @@ lint:
 
 extract:
 	$(PY) scripts/extract_results.py
+
+analyze:
+	$(PY) scripts/analyze_results.py --config $(CONFIG)
+
+slim:
+	$(PY) scripts/slim_runs.py $(if $(YES),--yes)
 
 list:
 	$(PY) scripts/run_experiment.py --config $(CONFIG) --list

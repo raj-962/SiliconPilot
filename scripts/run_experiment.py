@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT))
 
 from src.config.generator import generate_experiments          # noqa: E402
 from src.config.loader import ConfigError, config_hash, load_config  # noqa: E402
-from src.runner.openlane_runner import (SUCCESS, CACHED, DRY_RUN, resolve_openlane,  # noqa: E402
-                                        run_experiments)
+from src.runner.openlane_runner import resolve_openlane, run_experiments  # noqa: E402
+from src.runner.status import OK_FOR_BATCH  # noqa: E402
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -90,8 +90,10 @@ def main(argv=None) -> int:
         counts[r.status] = counts.get(r.status, 0) + 1
     print("\nsummary: " + ", ".join(f"{n} {s}" for s, n in sorted(counts.items())))
     print("index:   results/processed/run_index.csv")
-    ok = {SUCCESS, CACHED, DRY_RUN}
-    return 0 if all(r.status in ok for r in results) else 1
+    if len(results) < len(experiments):
+        print(f"\nbatch stopped early: {len(results)} of {len(experiments)} experiments were attempted")
+        return 3
+    return 0 if all(r.status in OK_FOR_BATCH for r in results) else 1
 
 
 if __name__ == "__main__":

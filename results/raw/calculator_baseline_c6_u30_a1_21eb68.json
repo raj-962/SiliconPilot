@@ -1,0 +1,98 @@
+{
+  "area": {
+    "core_area_um2": 80547.25,
+    "die_area_mm2": 0.090681,
+    "die_height_um": 306.54,
+    "die_width_um": 295.82,
+    "placed_cell_area_um2": 23792.0,
+    "sequential_cells": 123,
+    "synth_area_um2": 24329.58,
+    "synth_cells": 2464,
+    "total_cells_with_physical": 19817,
+    "utilization_placed_pct": 31.04,
+    "utilization_target_pct": 30.0
+  },
+  "experiment": {
+    "aspect_ratio": 1.0,
+    "clock_period_ns": 6.0,
+    "design": "calculator",
+    "exp_id": "calculator_baseline_c6_u30_a1_21eb68",
+    "index": 13,
+    "pdk": "sky130A",
+    "std_cell_library": "sky130_fd_sc_hd",
+    "target_mhz": 166.67,
+    "utilization_target_pct": 30.0,
+    "variant": "baseline"
+  },
+  "parse_warnings": [],
+  "physical": {
+    "antenna_clean": false,
+    "antenna_net_violations": 3,
+    "antenna_pin_violations": 3,
+    "antenna_violations": 6,
+    "drc_clean": true,
+    "klayout_drc_violations": null,
+    "lvs_clean": true,
+    "lvs_errors": 0,
+    "magic_drc_violations": 0,
+    "physically_clean": true,
+    "routing_drc_violations": 0,
+    "vias": 19663,
+    "wire_length_um": 90919
+  },
+  "power": {
+    "power_dynamic_mw": 16.07,
+    "power_internal_mw": 7.14,
+    "power_is_estimate": true,
+    "power_leakage_nw": 56.9,
+    "power_stage": "signoff",
+    "power_switching_mw": 8.93,
+    "power_total_mw": 16.1
+  },
+  "run": {
+    "config_hash": "c210a3618474",
+    "created_utc": "2026-10-05T21:33:03Z",
+    "flow_status": "flow failed",
+    "gds": null,
+    "git_commit": "b5ca6e30ec335561144f34aa1aaaf0ce64239887",
+    "git_dirty": false,
+    "reason": "layout completed (GDSII produced) but timing is violated at the typical corner; OpenLane 1 exits with an error in that case",
+    "runtime_s": 752.8,
+    "stages": [
+      "synthesis",
+      "floorplan",
+      "placement",
+      "cts",
+      "routing"
+    ],
+    "status": "timing_violated",
+    "tools": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "openlane": null,
+      "openlane_mode": "custom",
+      "openroad": null,
+      "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+    }
+  },
+  "schema_version": 1,
+  "timing": {
+    "clock_period_ns": 6.0,
+    "critical_path_ns": 8.44,
+    "fmax_mhz": 120.77,
+    "fmax_worst_corner_mhz": 61.92,
+    "hold_met": true,
+    "hold_slack_ns": 0.32,
+    "setup_slack_ns": -2.28,
+    "timing_met": false,
+    "timing_met_all_corners": false,
+    "timing_stage": "signoff",
+    "tns_ns": -3.12,
+    "wns_ns": -2.28,
+    "worst_corner_hold_slack_ns": 0.1,
+    "worst_corner_setup_slack_ns": -10.15,
+    "worst_corner_tns_ns": -308.85,
+    "worst_corner_wns_ns": -10.15
+  }
+}

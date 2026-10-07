@@ -136,6 +136,7 @@ def validate(cfg: dict) -> None:
     o.setdefault("command", None)
     o.setdefault("cwd", None)
     o.setdefault("extra_config", {})
+    o.setdefault("min_free_gb", 2.0)
     if o["mode"] not in OPENLANE_MODES:
         errors.append(f"openlane.mode must be one of {OPENLANE_MODES}")
     if o["mode"] == "custom" and not o["command"]:
@@ -143,6 +144,8 @@ def validate(cfg: dict) -> None:
     if o["command"] is not None and not (isinstance(o["command"], list)
                                          and all(isinstance(a, str) for a in o["command"])):
         errors.append("openlane.command must be a list of strings")
+    if isinstance(o["min_free_gb"], bool) or not isinstance(o["min_free_gb"], (int, float)) or o["min_free_gb"] < 0:
+        errors.append("openlane.min_free_gb must be a number >= 0")
     if not isinstance(o["extra_config"], dict):
         errors.append("openlane.extra_config must be a mapping")
 
