@@ -50,14 +50,14 @@
     "power_total_mw": 9.25
   },
   "run": {
-    "config_hash": "c210a3618474",
-    "created_utc": "2026-10-05T19:49:09Z",
+    "config_hash": "86c1477253ca",
+    "created_utc": "2026-10-07T20:05:36Z",
     "flow_status": "flow completed",
     "gds": "runs/run/results/final/gds/calculator_top.gds",
-    "git_commit": "b5ca6e30ec335561144f34aa1aaaf0ce64239887",
-    "git_dirty": false,
+    "git_commit": "886f5967e44a9b72f411095679ce80916a57e90a",
+    "git_dirty": true,
     "reason": "GDSII produced",
-    "runtime_s": 929.39,
+    "runtime_s": 549.9,
     "stages": [
       "synthesis",
       "floorplan",

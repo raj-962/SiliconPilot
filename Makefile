@@ -1,7 +1,7 @@
 PY ?= python3
 CONFIG ?= config/default.yaml
 
-.PHONY: help install test verify lint extract analyze slim list dry-run run-one run-all run-stretch clean
+.PHONY: help install test verify lint extract analyze dashboard repro-snapshot repro-compare package slim list dry-run run-one run-all run-stretch clean
 
 help:
 	@echo "make install      install Python requirements"
@@ -10,6 +10,9 @@ help:
 	@echo "make lint         Verilator lint (needs verilator on the host; OpenLane runs the same check)"
 	@echo "make extract      parse finished runs into metrics.json files and results/processed/results.csv"
 	@echo "make analyze     Phase 3: feasibility, Pareto front, ranking and plots from results.csv"
+	@echo "make dashboard   Phase 4: open the results dashboard in your browser (needs streamlit)"
+	@echo "make repro-snapshot / repro-compare   Phase 5: save first-run numbers, then compare after a --force rerun"
+	@echo "make package     Phase 5: build dist/siliconpilot_submission.zip"
 	@echo "make slim         preview disk space freed by trimming finished runs; add YES=1 to delete"
 	@echo "make list         show the experiment matrix for CONFIG=$(CONFIG)"
 	@echo "make dry-run      build experiment folders + run the gate, skip OpenLane (first 2 runs)"
@@ -40,6 +43,18 @@ extract:
 
 analyze:
 	$(PY) scripts/analyze_results.py --config $(CONFIG)
+
+dashboard:
+	streamlit run dashboard/app.py
+
+repro-snapshot:
+	$(PY) scripts/verify_repro.py snapshot
+
+repro-compare:
+	$(PY) scripts/verify_repro.py compare
+
+package:
+	$(PY) scripts/package_submission.py
 
 slim:
 	$(PY) scripts/slim_runs.py $(if $(YES),--yes)

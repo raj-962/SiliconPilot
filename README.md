@@ -1,9 +1,13 @@
 # SiliconPilot
 
-Automated RTL-to-GDSII design-space exploration for a 16-bit calculator, using OpenLane and Sky130.
-This repository currently contains **Phase 1 (Foundation)** and **Phase 2 (Metrics)**: verified RTL,
-a YAML configuration system, experiment IDs, a verification gate, an OpenLane runner, and metric
-extraction into `metrics.json` and `results.csv`.
+Automated RTL-to-GDSII design-space exploration for a 16-bit calculator, using OpenLane 1 and Sky130A.
+It runs a matrix of clock / utilization / aspect-ratio experiments, extracts timing, area, power and
+physical-check metrics, finds the feasible and Pareto-optimal designs, recommends one, and shows it all
+in a dashboard. Status: Phases 1-4 complete (Foundation, Metrics, Analysis, Dashboard); Phase 5 (validation and
+submission) tooling is ready and waits for the reproducibility rerun. See `docs/FINAL_REPORT.md` for method and findings.
+
+Phase 5 commands: `make repro-snapshot`, then rerun with `--force`, `make extract`, `make repro-compare`,
+`make package` (details in `docs/PHASE5_NOTES.md`).
 
 ```
 YAML config -> experiment matrix -> RTL verification gate -> OpenLane -> metrics.json -> results.csv

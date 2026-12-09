@@ -1,0 +1,30 @@
+# Both themes are defined here. Streamlit follows the computer's light/dark setting by default;
+# change it any time from the app menu (top right) > Settings > Theme.
+[theme.light]
+base = "light"
+primaryColor = "#0B6E6D"
+backgroundColor = "#F3F5F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#15202B"
+borderColor = "#DDE3EA"
+baseRadius = "0.75rem"
+
+[theme.light.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F5F8"
+
+[theme.dark]
+base = "dark"
+primaryColor = "#38BDB7"
+backgroundColor = "#0E151D"
+secondaryBackgroundColor = "#16202B"
+textColor = "#E8EDF2"
+borderColor = "#2A3745"
+baseRadius = "0.75rem"
+
+[theme.dark.sidebar]
+backgroundColor = "#121B25"
+secondaryBackgroundColor = "#0E151D"
+
+[browser]
+gatherUsageStats = false

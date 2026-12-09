@@ -1,22 +1,45 @@
-# experiment output (regenerable; keep out of git)
+# OpenLane generated runs
 openlane/runs/*
 !openlane/runs/.gitkeep
+
+# Build artifacts
 build/
+dist/
 *.vvp
 *.vcd
 *.gds
-*.png.new
+*.lef
+*.odb
+*.def
+*.spef
+*.lib
+*.rpt
+*.log
 
-# large synthesis renders -- keep them out of the repo, link or release them instead
+# Generated synthesis files
 *_synth.png
 *_synth.dot
+*.png.new
 
-# python
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 .venv/
+venv/
+.env
 
-# background-run logs
+# Streamlit
+.streamlit/secrets.toml
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary logs
 matrix.log
 nohup.out
+repro.log
+round2.log
+round2b.log

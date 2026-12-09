@@ -50,7 +50,13 @@ def test_real_phase2_results_end_to_end(tmp_path):
         return
     rows = load_results(results)
     res = analyse(rows, 0.10, 100)
-    assert res["feasible"] and all(r["clock_period_ns"] == 10 for r in res["feasible"])
+    # Whatever the data (18 or 22 runs), every feasible run must satisfy the constraints and the
+    # pareto/ranking sets must come from the feasible runs.
+    assert res["feasible"]
+    assert all(r["completed"] and r["physically_clean"] and r["timing_met"] and r["die_area_mm2"] <= 0.10
+               and r["fmax_mhz"] >= 100 for r in res["feasible"])
+    feas = {r["exp_id"] for r in res["feasible"]}
+    assert {r["exp_id"] for r in res["pareto"]} <= feas and {r["exp_id"] for r in res["ranked"]} <= feas
     write_csvs(res, tmp_path)
     with open(tmp_path / "feasibility.csv") as fh:
         assert len(list(csv.DictReader(fh))) == len(rows)
